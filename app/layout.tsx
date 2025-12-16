@@ -4,6 +4,9 @@ import Script from "next/script";
 
 // Import global styles
 import "./globals.css";
+import TopBar from "@/components/TopBar";
+import NavBar from "@/components/NavBar";
+import { Footer } from "@/components/Footer";
 
 const poppins = Poppins({
   weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
@@ -33,7 +36,7 @@ export default function RootLayout({
           href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
           crossOrigin="anonymous"
         />
-        
+
         {/* Font Awesome */}
         <link
           rel="stylesheet"
@@ -49,10 +52,13 @@ export default function RootLayout({
         <link href="/lib/slick/slick.css" rel="stylesheet" />
         <link href="/lib/slick/slick-theme.css" rel="stylesheet" />
       </head>
-      
+
       <body className={poppins.variable}>
         <div className="wrapper">
+          <TopBar />
+          <NavBar />
           {children}
+          <Footer />
         </div>
 
         {/* jQuery - Load first */}
